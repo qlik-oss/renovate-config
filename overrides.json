@@ -1,17 +1,17 @@
 {
-  "description": "Pin temporary pnpm overrides without routine version updates",
+  "description": "Keep pnpm override ranges and only update the lockfile within them",
   "packageRules": [
     {
-      "description": "Pin pnpm overrides to exact versions",
+      "description": "Keep pnpm override ranges; only move the lockfile within them",
       "matchManagers": ["npm"],
       "matchDepTypes": ["pnpm.overrides", "pnpm-workspace.overrides"],
-      "rangeStrategy": "pin"
+      "rangeStrategy": "update-lockfile"
     },
     {
-      "description": "Disable routine version updates for pnpm overrides",
+      "description": "Do not let major or minor updates rewrite pnpm override ranges",
       "matchManagers": ["npm"],
       "matchDepTypes": ["pnpm.overrides", "pnpm-workspace.overrides"],
-      "matchUpdateTypes": ["major", "minor", "patch"],
+      "matchUpdateTypes": ["major", "minor"],
       "enabled": false
     }
   ]
