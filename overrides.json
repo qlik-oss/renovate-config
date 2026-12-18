@@ -1,0 +1,18 @@
+{
+  "description": "Keep pnpm override ranges and only update the lockfile within them",
+  "packageRules": [
+    {
+      "description": "Keep pnpm override ranges; only move the lockfile within them",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["pnpm.overrides", "pnpm-workspace.overrides"],
+      "rangeStrategy": "update-lockfile"
+    },
+    {
+      "description": "Do not let major or minor updates rewrite pnpm override ranges",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["pnpm.overrides", "pnpm-workspace.overrides"],
+      "matchUpdateTypes": ["major", "minor"],
+      "enabled": false
+    }
+  ]
+}
