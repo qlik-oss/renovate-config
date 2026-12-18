@@ -1,0 +1,18 @@
+{
+  "description": "Pin temporary pnpm overrides without routine version updates",
+  "packageRules": [
+    {
+      "description": "Pin pnpm overrides to exact versions",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["pnpm.overrides", "pnpm-workspace.overrides"],
+      "rangeStrategy": "pin"
+    },
+    {
+      "description": "Disable routine version updates for pnpm overrides",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["pnpm.overrides", "pnpm-workspace.overrides"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "enabled": false
+    }
+  ]
+}
